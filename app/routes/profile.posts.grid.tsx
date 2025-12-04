@@ -10,7 +10,7 @@ export async function clientLoader() {
     return postsSchema.parse(response.data);
   } catch (error) {
     console.error('Failed to load posts:', error);
-    throw new Response('Could not load posts.', { status: 500 });
+    return [];
   }
 }
 

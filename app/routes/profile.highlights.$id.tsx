@@ -4,7 +4,7 @@ import { HighlightStory } from '~/components/HighlightStory';
 import { api } from '~/services/api';
 import { highlightSchema, type Highlight } from '~/schemas/highlight.schema';
 
-export async function loader({ params }: LoaderFunctionArgs) {
+const fetchHighlight = async ({ params }: LoaderFunctionArgs) => {
   const highlightId = params.id;
 
   if (!highlightId) {
@@ -18,14 +18,19 @@ export async function loader({ params }: LoaderFunctionArgs) {
     console.error(error);
     throw new Response('Highlight not found', { status: 404 });
   }
-}
+};
 
 export async function clientLoader(args: LoaderFunctionArgs) {
-  return loader(args);
+  try {
+    return await fetchHighlight(args);
+  } catch (error) {
+    console.error('Failed to load highlight:', error);
+    return null;
+  }
 }
 
 export default function HighlightDetail() {
-  const highlight = useLoaderData() as Highlight;
+  const highlight = useLoaderData() as Highlight | null;
 
   if (!highlight) {
     return <p className="text-center text-gray-500">Highlight not found</p>;

@@ -5,29 +5,13 @@ import { api } from '~/services/api';
 import type { Post } from '~/schemas/post.schema';
 import { taggedPostsSchema, type TaggedPost } from '~/schemas/tagged.schema';
 
-export async function loader() {
-  try {
-    const response = await fetch('http://localhost:3000/tagged/grid');
-
-    if (!response.ok) {
-      throw new Response('Failed to load tagged posts.', { status: response.status });
-    }
-
-    const data = await response.json();
-    return taggedPostsSchema.parse(data);
-  } catch (error) {
-    console.error('Failed to load tagged posts:', error);
-    throw new Response('Could not load tagged posts.', { status: 500 });
-  }
-}
-
 export async function clientLoader() {
   try {
     const response = await api.get('/tagged/grid');
     return taggedPostsSchema.parse(response.data);
   } catch (error) {
     console.error('Failed to load tagged posts:', error);
-    throw new Response('Could not load tagged posts.', { status: 500 });
+    return [];
   }
 }
 

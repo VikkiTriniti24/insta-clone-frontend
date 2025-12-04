@@ -1,18 +1,4 @@
 {
-<<<<<<< HEAD
-  "compilerOptions": {
-    "target": "ES2020",
-    "module": "CommonJS",
-    "rootDir": "src",
-    "outDir": "build",
-    "esModuleInterop": true,
-    "strict": true,
-    "moduleResolution": "node10",
-    "skipLibCheck": true,
-    "types": ["node"]
-  },
-  "include": ["src/**/*.ts"]
-=======
   "include": [
     "**/*",
     "**/.server/**/*",
@@ -38,5 +24,4 @@
     "skipLibCheck": true,
     "strict": true
   }
->>>>>>> master
 }

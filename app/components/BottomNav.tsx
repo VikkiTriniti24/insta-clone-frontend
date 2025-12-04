@@ -1,36 +1,56 @@
-import { Link } from 'react-router';
+import { NavLink, Link } from 'react-router';
 
 export function BottomNav() {
   return (
-    <footer className="fixed bottom-0 left-0 z-50 w-full h-16 bg-white border-t">
-      <div className="grid h-full max-w-lg grid-cols-5 mx-auto font-medium">
-        <Link
+    <footer className="fixed bottom-0 left-0 z-50 w-full border-t border-gray-200 bg-white/90 backdrop-blur">
+      <div className="mx-auto grid h-16 max-w-xl grid-cols-5 font-medium text-gray-500">
+        <NavLink
           to="/home"
-          className="inline-flex flex-col items-center justify-center px-5"
+          className={({ isActive }) =>
+            `inline-flex flex-col items-center justify-center px-5 text-xl ${
+              isActive ? 'text-black' : 'hover:text-gray-900'
+            }`
+          }
+          aria-label="Home"
         >
           🏠
-        </Link>
-        <div className="inline-flex flex-col items-center justify-center px-5">
+        </NavLink>
+        <button
+          type="button"
+          className="inline-flex flex-col items-center justify-center px-5 text-xl hover:text-gray-900"
+          aria-label="Search"
+        >
           🔍
-        </div>
-        <Link
-          to="/home"
-          className="inline-flex flex-col items-center justify-center px-5"
+        </button>
+        <NavLink
+          to="/create"
+          className={({ isActive }) =>
+            `inline-flex flex-col items-center justify-center px-5 text-2xl ${
+              isActive ? 'text-black' : 'hover:text-gray-900'
+            }`
+          }
+          aria-label="Create post"
         >
           ➕
-        </Link>
+        </NavLink>
         <Link
           to="/"
-          className="inline-flex flex-col items-center justify-center px-5"
+          className="inline-flex flex-col items-center justify-center px-5 text-sm uppercase tracking-wide hover:text-gray-900"
+          aria-label="Reels"
         >
           Reels
         </Link>
-        <Link
+        <NavLink
           to="/profile"
-          className="inline-flex flex-col items-center justify-center px-5"
+          className={({ isActive }) =>
+            `inline-flex flex-col items-center justify-center px-5 text-xl ${
+              isActive ? 'text-black' : 'hover:text-gray-900'
+            }`
+          }
+          aria-label="Profile"
         >
           👤
-        </Link>
+        </NavLink>
       </div>
     </footer>
   );

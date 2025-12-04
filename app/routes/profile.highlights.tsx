@@ -4,25 +4,22 @@ import { HighlightBubble } from '~/components/HighlightBubble';
 import { api } from '~/services/api';
 import { highlightsSchema, type Highlight } from '~/schemas/highlight.schema';
 
-const parseHighlights = (data: unknown) => highlightsSchema.parse(data);
-
-export async function loader() {
+const fetchHighlights = async () => {
   try {
     const response = await api.get('/highlights');
-    return parseHighlights(response.data);
+    return highlightsSchema.parse(response.data);
   } catch (error) {
     console.error('Failed to load highlights:', error);
     throw new Response('Could not load highlights.', { status: 500 });
   }
-}
+};
 
 export async function clientLoader() {
   try {
-    const response = await api.get('/highlights');
-    return parseHighlights(response.data);
+    return await fetchHighlights();
   } catch (error) {
     console.error('Failed to load highlights:', error);
-    throw new Response('Could not load highlights.', { status: 500 });
+    return [];
   }
 }
 
