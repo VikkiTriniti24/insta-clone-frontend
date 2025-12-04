@@ -1,0 +1,10 @@
+
+> dev
+> react-router dev
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+12:49:43 PM [vite] (client) hmr update /app/root.tsx
+12:49:43 PM [vite] (client) hmr update /app/root.tsx
+12:49:43 PM [vite] (client) hmr update /app/app.css, /app/root.tsx
+12:49:43 PM [vite] (ssr) page reload app/root.tsx
